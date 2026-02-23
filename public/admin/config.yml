@@ -1,0 +1,22 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: public/images/events
+public_folder: /images/events
+
+collections:
+  - name: events
+    label: Events
+    folder: content/events
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime }
+      - { label: Location, name: location, widget: string }
+      - { label: Description, name: body, widget: markdown }
+      - label: Tag
+        name: tag
+        widget: select
+        options: [Social, Hybrid, Community, Culture, Academic, Sports]
