@@ -41,7 +41,6 @@ const EVENTS = [
 ];
 
 export default function HomePage() {
-    const [menuOpen, setMenuOpen] = useState(false);
     const [activeSection, setActiveSection] = useState("home");
     const [formState, setFormState] = useState({ name: "", email: "", message: "" });
     const [submitted, setSubmitted] = useState(false);
@@ -73,7 +72,6 @@ export default function HomePage() {
 
     const scrollTo = (id: string) => {
         document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-        setMenuOpen(false);
     };
 
     const handleSubmit = (e: React.FormEvent) => {
