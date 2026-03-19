@@ -400,22 +400,50 @@ export default function HomePage() {
                             <div style={{ color: "#888", fontSize: "0.9rem" }}>This is a WIP, contact us on Linkedin or Instagram (We'll be in touch soon. Welcome to the club 🎉)</div>
                         </div>
                     ) : (
-                        <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.2rem" }}>
+                        <form
+                            name="contact"
+                            method="POST"
+                            data-netlify="true"
+                            onSubmit={handleSubmit}
+                            style={{ display: "flex", flexDirection: "column", gap: "1.2rem" }}
+                        >
+                            <input type="hidden" name="form-name" value="contact" />
                             <div>
                                 <label style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#555", display: "block", marginBottom: "0.5rem" }}>Name</label>
-                                <input className="input-field" placeholder="Your full name" value={formState.name}
-                                       onChange={(e) => setFormState({ ...formState, name: e.target.value })} required />
+                                <input
+                                    className="input-field"
+                                    type="text"
+                                    name="name"
+                                    placeholder="Your full name"
+                                    value={formState.name}
+                                    onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                                    required
+                                />
                             </div>
                             <div>
                                 <label style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#555", display: "block", marginBottom: "0.5rem" }}>Email</label>
-                                <input className="input-field" type="email" placeholder="you@university.edu" value={formState.email}
-                                       onChange={(e) => setFormState({ ...formState, email: e.target.value })} required />
+                                <input
+                                    className="input-field"
+                                    type="email"
+                                    name="email"
+                                    placeholder="you@university.edu"
+                                    value={formState.email}
+                                    onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                                    required
+                                />
                             </div>
                             <div>
                                 <label style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#555", display: "block", marginBottom: "0.5rem" }}>Message</label>
-                                <textarea className="input-field" placeholder="What's on your mind?" rows={5} style={{ resize: "vertical" }}
-                                          value={formState.message}
-                                          onChange={(e) => setFormState({ ...formState, message: e.target.value })} required />
+                                <textarea
+                                    className="input-field"
+                                    name="message"
+                                    placeholder="What's on your mind?"
+                                    rows={5}
+                                    style={{ resize: "vertical" }}
+                                    value={formState.message}
+                                    onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                                    required
+                                />
                             </div>
                             <button type="submit" className="cta-btn" style={{ alignSelf: "flex-start", marginTop: "0.5rem" }}>
                                 Send Message →
@@ -424,6 +452,7 @@ export default function HomePage() {
                     )}
                 </div>
             </section>
+
 
             {/* ── FOOTER ── */}
             <footer style={{
