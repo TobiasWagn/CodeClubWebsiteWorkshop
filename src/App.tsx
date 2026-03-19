@@ -282,7 +282,7 @@ export default function HomePage() {
                     </div>
 
                     <div style={{ marginTop: "5rem", display: "flex", gap: "3rem", flexWrap: "wrap", opacity: 0, animation: "slideUp 0.7s 0.9s forwards" }}>
-                        {[["200+", "Members"], ["40+", "Events/year"], ["3", "Years running"]].map(([n, l]) => (
+                        {[["30+", "Members"], ["40+", "Events/year"], ["1", "Year running"]].map(([n, l]) => (
                             <div key={l}>
                                 <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "1.8rem", fontWeight: 600, color: "#EEEEEE" }}>{n}</div>
                                 <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.72rem", color: "#555", letterSpacing: "0.12em", textTransform: "uppercase", marginTop: "0.2rem" }}>{l}</div>
@@ -301,18 +301,18 @@ export default function HomePage() {
                             More than a club.<br /><span style={{ color: "#FF0031" }}>A community.</span>
                         </h2>
                         <p style={{ color: "#888", lineHeight: 1.9, marginBottom: "1.4rem" }}>
-                            UniLink was founded by students who felt that university life could be more than lectures and deadlines. We believe the friendships, memories, and experiences you build outside the classroom are just as important as what's inside.
+                            CBS Code Club was founded by students who felt there was a gap between the business classes taught, and the technical skills required for the professional life. We believe the skills, memories, and experiences you build outside the classroom are just as important as what's inside.
                         </p>
                         <p style={{ color: "#888", lineHeight: 1.9 }}>
-                            We host regular events, build inclusive spaces, and make it easy for anyone — regardless of background — to feel at home on campus. Whether you've just arrived or you're in your final year, there's a place for you here.
+                            We host regular events, build inclusive spaces, and make it easy for anyone to feel at home on campus. Whether you've just arrived or you're in your final year, there's a place for you here.
                         </p>
                     </div>
 
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
                         {[
                             { icon: "🤝", title: "Inclusive", text: "Open to every student, every background" },
-                            { icon: "⚡", title: "Active", text: "Events every week throughout the year" },
-                            { icon: "🌐", title: "Connected", text: "Partnerships with 12+ campus organisations" },
+                            { icon: "⚡", title: "Active", text: "Events and meeting every week throughout the year" },
+                            { icon: "🌐", title: "Connected", text: "Partnerships with student organisations" },
                             { icon: "💬", title: "Community", text: "A safe space to meet and grow" },
                         ].map(({ icon, title, text }) => (
                             <div key={title} style={{ background: "#242424", border: "1px solid #2e2e2e", borderRadius: 0, padding: "1.5rem" }}>
@@ -387,7 +387,7 @@ export default function HomePage() {
                         Join the community
                     </h2>
                     <p style={{ color: "#888", lineHeight: 1.8, marginBottom: "3rem" }}>
-                        Have a question, idea, or just want to say hi? Fill in the form and we'll get back to you within 24 hours.
+                        Do you have a question, idea, or just want to say hi? Fill in the form and we'll get back to you!
                     </p>
 
                     {submitted ? (
@@ -396,8 +396,8 @@ export default function HomePage() {
                             padding: "3rem", textAlign: "center",
                         }}>
                             <div style={{ fontSize: "2rem", marginBottom: "1rem" }}>✉️</div>
-                            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 600, fontSize: "1rem", marginBottom: "0.5rem" }}>Message sent!</div>
-                            <div style={{ color: "#888", fontSize: "0.9rem" }}>We'll be in touch soon. Welcome to the family 🎉</div>
+                            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontWeight: 600, fontSize: "1rem", marginBottom: "0.5rem" }}>Message NOT sent!</div>
+                            <div style={{ color: "#888", fontSize: "0.9rem" }}>This is a WIP, contact us on Linkedin or Instagram (We'll be in touch soon. Welcome to the club 🎉)</div>
                         </div>
                     ) : (
                         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.2rem" }}>
@@ -427,24 +427,40 @@ export default function HomePage() {
 
             {/* ── FOOTER ── */}
             <footer style={{
-                borderTop: "1px solid #2e2e2e", padding: "2.5rem 2.5rem",
-                display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "1rem",
+                borderTop: "1px solid #2e2e2e",
+                padding: "2.5rem 2.5rem",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: "1rem",
             }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "0.7rem" }}>
                     <div className="glow-dot" />
-                    <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.78rem", fontWeight: 600, letterSpacing: "0.1em" }}>UNILINK</span>
+                    <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.78rem", fontWeight: 600, letterSpacing: "0.1em" }}>CBS Code Club</span>
                 </div>
-                <div style={{ color: "#444", fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.75rem" }}>© 2026 UniLink Student Society. All rights reserved.</div>
+                <div style={{ color: "#444", fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.75rem" }}>© 2026 CBS Code Club. All rights reserved.</div>
                 <div style={{ display: "flex", gap: "1.5rem" }}>
-                    {["Instagram", "Discord", "Email"].map((s) => (
-                        <span key={s} style={{ fontFamily: "'IBM Plex Mono', monospace", color: "#555", fontSize: "0.78rem", cursor: "pointer", transition: "color 0.2s" }}
-                              onMouseEnter={(e) => (e.currentTarget.style.color = "#FF4C4C")}
-                              onMouseLeave={(e) => (e.currentTarget.style.color = "#555")}>
-              {s}
-            </span>
+                    {[
+                        { label: "Instagram", url: "https://instagram.com/cbscodeclub" },
+                        { label: "Linkedin", url: "https://www.linkedin.com/company/cbs-code-club/" },
+                        { label: "Email", url: "mailto:cbscodeclub@gmail.com" },
+                    ].map(({ label, url }) => (
+                        <a
+                            key={label}
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ fontFamily: "'IBM Plex Mono', monospace", color: "#555", fontSize: "0.78rem", textDecoration: "none", transition: "color 0.2s" }}
+                            onMouseEnter={(e) => (e.currentTarget.style.color = "#FF4C4C")}
+                            onMouseLeave={(e) => (e.currentTarget.style.color = "#555")}
+                        >
+                            {label}
+                        </a>
                     ))}
                 </div>
             </footer>
+
         </div>
     );
 }
