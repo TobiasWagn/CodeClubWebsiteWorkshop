@@ -408,6 +408,7 @@ export default function HomePage() {
                             style={{ display: "flex", flexDirection: "column", gap: "1.2rem" }}
                         >
                             <input type="hidden" name="form-name" value="contact" />
+
                             <div>
                                 <label style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#555", display: "block", marginBottom: "0.5rem" }}>Name</label>
                                 <input
@@ -420,6 +421,7 @@ export default function HomePage() {
                                     required
                                 />
                             </div>
+
                             <div>
                                 <label style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#555", display: "block", marginBottom: "0.5rem" }}>Email</label>
                                 <input
@@ -432,6 +434,7 @@ export default function HomePage() {
                                     required
                                 />
                             </div>
+
                             <div>
                                 <label style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#555", display: "block", marginBottom: "0.5rem" }}>Message</label>
                                 <textarea
@@ -445,6 +448,7 @@ export default function HomePage() {
                                     required
                                 />
                             </div>
+
                             <button type="submit" className="cta-btn" style={{ alignSelf: "flex-start", marginTop: "0.5rem" }}>
                                 Send Message →
                             </button>
@@ -452,6 +456,7 @@ export default function HomePage() {
                     )}
                 </div>
             </section>
+
 
 
             {/* ── FOOTER ── */}
